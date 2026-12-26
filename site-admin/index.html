@@ -28,18 +28,49 @@
     </div>
   </header>
 
+  <!-- First-Time Official Owner Setup Screen -->
+  <section id="setupView" class="container hidden">
+    <div class="glass-card login-card">
+      <div style="text-align:center;margin-bottom:22px">
+        <span class="pill-badge" style="margin-bottom:12px"><span class="pill-dot"></span> التشغيل الرسمي الأول — إعداد المدير العام</span>
+        <h1 style="margin:0 0 6px;font-size:25px">أنشئ حساب <span class="text-grad">المالك الرسمي</span></h1>
+        <p class="muted small" style="margin:0">لا توجد حسابات تجريبية. أنشئ حساب المدير العام (Owner) لبدء إدارة الأكاديمية وإضافة فريقك بالكامل.</p>
+      </div>
+      <form id="setupOwnerForm">
+        <div style="margin-bottom:12px">
+          <label for="setupName">اسم المدير العام بالكامل *</label>
+          <input id="setupName" name="full_name" placeholder="مثال: حازم عبدالعزيز" required>
+        </div>
+        <div style="margin-bottom:12px">
+          <label for="setupPhone">رقم موبايل الأكاديمية / المدير (اختياري)</label>
+          <input id="setupPhone" name="phone" type="tel" placeholder="01xxxxxxxxx">
+        </div>
+        <div style="margin-bottom:12px">
+          <label for="setupUser">اسم المستخدم للدخول (إنجليزي بدون مسافات) *</label>
+          <input id="setupUser" name="username" placeholder="مثال: hazem" minlength="3" required>
+        </div>
+        <div style="margin-bottom:16px">
+          <label for="setupPass">كلمة المرور (6 أحرف على الأقل) *</label>
+          <input id="setupPass" name="password" type="password" placeholder="••••••••" minlength="6" required>
+        </div>
+        <button type="submit" class="btn lg" style="width:100%">تفعيل المنصة وبدء التشغيل ✓</button>
+        <div id="setupAlert" class="alert-box"></div>
+      </form>
+    </div>
+  </section>
+
   <!-- Login Screen -->
   <section id="loginView" class="container">
     <div class="glass-card login-card">
       <div style="text-align:center;margin-bottom:22px">
-        <span class="pill-badge" style="margin-bottom:12px"><span class="pill-dot"></span> الموقع الثاني — بوابة الإدارة والفريق</span>
+        <span class="pill-badge" style="margin-bottom:12px"><span class="pill-dot"></span> بوابة الإدارة والفريق</span>
         <h1 style="margin:0 0 6px;font-size:26px">مساحتك في <span class="text-grad">Aqua Motion</span></h1>
-        <p class="muted small" style="margin:0">كل فرد في الفريق يرى لوحة مخصصة لصلاحياته ودرجة الأزرق الخاصة به</p>
+        <p class="muted small" style="margin:0">الدخول الرسمي للمدير العام والإداريين والمدربين والمحاسب</p>
       </div>
       <form id="loginForm">
         <div style="margin-bottom:12px">
           <label for="loginUser">اسم المستخدم أو الإيميل</label>
-          <input id="loginUser" name="username" placeholder="owner / admin / coach / sara / accountant" required>
+          <input id="loginUser" name="username" placeholder="أدخل اسم المستخدم" required>
         </div>
         <div style="margin-bottom:16px">
           <label for="loginPass">كلمة المرور</label>
@@ -48,15 +79,8 @@
         <button type="submit" class="btn lg" style="width:100%">دخول إلى لوحة العمل</button>
         <div id="loginAlert" class="alert-box"></div>
       </form>
-      <div class="demo-section">
-        <div class="small muted" style="text-align:center;margin-bottom:10px">تجربة فورية حسب الشخص (كلمة السر: <code>aqua1234</code>)</div>
-        <div class="demo-grid">
-          <button type="button" class="btn outline sm" data-demo="owner">👑 المدير العام</button>
-          <button type="button" class="btn outline sm" data-demo="admin">🗂 الإداري</button>
-          <button type="button" class="btn outline sm" data-demo="coach">🏅 ك. محمد صلاح</button>
-          <button type="button" class="btn outline sm" data-demo="sara">🌊 ك. سارة محمود</button>
-          <button type="button" class="btn outline sm" data-demo="accountant">💰 المحاسب</button>
-        </div>
+      <div class="setup-note">
+        يتم إنشاء الحسابات رسميًا من خلال <b>المدير العام (Owner)</b> أو <b>الإداري (Admin)</b> أو <b>المدرب (Coach)</b> حسب الصلاحيات.
       </div>
     </div>
   </section>

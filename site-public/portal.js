@@ -230,14 +230,6 @@
     }
   });
 
-  document.querySelectorAll('[data-demo]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.getElementById('loginUser').value = btn.dataset.demo;
-      document.getElementById('loginPass').value = 'swim1234';
-      document.getElementById('loginForm').requestSubmit();
-    });
-  });
-
   logoutBtn.addEventListener('click', async () => {
     try { await api.post('/api/auth/logout'); } catch {}
     api.setToken('');

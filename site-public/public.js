@@ -100,12 +100,31 @@
 
       document.getElementById('navBrandName').textContent = (data.academy.name || 'AQUA MOTION').toUpperCase().replace(' SWIM ACADEMY', '');
       document.getElementById('navTagline').textContent = (data.academy.tagline || 'SWIM BEYOND YOUR LIMITS').toUpperCase();
-      document.getElementById('contactPhone').textContent = data.academy.phone || '0100-000-0000';
+      document.getElementById('contactPhone').textContent = data.academy.phone || 'سيتم التحديث من الإدارة';
       document.getElementById('contactHours').textContent = data.academy.hours || 'يوميًا من 9 صباحًا حتى 10 مساءً';
 
-      document.getElementById('statSwimmers').textContent = `+${data.stats.swimmers}`;
-      document.getElementById('statBranches').textContent = data.stats.branches;
-      document.getElementById('statSessions').textContent = `+${Number(data.stats.sessions_logged).toLocaleString('en-US')}`;
+      const locNames = (data.locations || []).map(l => l.name).filter(Boolean).join(' • ');
+      document.getElementById('contactBranches').textContent = locNames || data.academy.branches_note || '—';
+
+      const waRow = document.getElementById('contactWhatsappRow');
+      if (data.academy.whatsapp) {
+        waRow.classList.remove('hidden');
+        document.getElementById('contactWhatsapp').textContent = data.academy.whatsapp;
+      } else {
+        waRow.classList.add('hidden');
+      }
+
+      const emRow = document.getElementById('contactEmailRow');
+      if (data.academy.email) {
+        emRow.classList.remove('hidden');
+        document.getElementById('contactEmail').textContent = data.academy.email;
+      } else {
+        emRow.classList.add('hidden');
+      }
+
+      document.getElementById('statSwimmers').textContent = Number(data.stats.swimmers || 0).toLocaleString('en-US');
+      document.getElementById('statBranches').textContent = Number(data.stats.branches || 0).toLocaleString('en-US');
+      document.getElementById('statSessions').textContent = Number(data.stats.sessions_logged || 0).toLocaleString('en-US');
       if (api.isCloudMode) {
         const stEl = document.getElementById('dbStatus');
         stEl.className = 'tag';
@@ -115,14 +134,15 @@
       renderPackages();
 
       // Branches & schedules
-      document.getElementById('branchesGrid').innerHTML = (data.locations || []).map(loc => {
+      document.getElementById('branchesGrid').innerHTML = (data.locations || []).length ? (data.locations || []).map(loc => {
         const sch = (data.schedules || []).filter(s => s.location_id === loc.id);
         return `
           <div class="glass-card interactive branch-card">
             <div class="row between">
               <div>
                 <h3 style="margin:0 0 4px;font-size:19px">${Aqua.esc(loc.name)}</h3>
-                <div class="muted small">📍 ${Aqua.esc(loc.address || 'الإسكندرية')} • ${Aqua.esc(loc.pool_type || '')}</div>
+                <div class="muted small">📍 ${Aqua.esc(loc.address || 'الإسكندرية')}${loc.pool_type ? ' • ' + Aqua.esc(loc.pool_type) : ''}</div>
+                ${loc.phone ? `<div class="muted small" style="margin-top:3px">📞 ${Aqua.esc(loc.phone)}</div>` : ''}
               </div>
               <span class="tag ok">متاح للحجز</span>
             </div>
@@ -137,10 +157,10 @@
                 </div>`).join('') : `<p class="muted small">سيتم إضافة المواعيد قريبًا.</p>`}
             </div>
           </div>`;
-      }).join('');
+      }).join('') : `<div class="glass-card" style="padding:26px;text-align:center;color:var(--muted)">سيتم إضافة الفروع والمواعيد قريبًا من لوحة الإدارة.</div>`;
 
       // Coaches
-      document.getElementById('coachesGrid').innerHTML = (data.coaches || []).map(c => {
+      document.getElementById('coachesGrid').innerHTML = (data.coaches || []).length ? (data.coaches || []).map(c => {
         const initial = (c.full_name || 'ك').replace('كابتن', '').trim().charAt(0) || 'ك';
         return `
           <div class="glass-card interactive coach-card">
@@ -151,7 +171,7 @@
               ${c.coach_level ? `<span class="tag" style="margin-top:6px">تخصص: ${Aqua.esc(c.coach_level)}</span>` : ''}
             </div>
           </div>`;
-      }).join('');
+      }).join('') : `<div class="glass-card" style="padding:26px;text-align:center;color:var(--muted);grid-column:1/-1">سيتم إضافة فريق المدربين قريبًا من لوحة الإدارة.</div>`;
 
       // Selects
       document.getElementById('regLocation').innerHTML = (data.locations || []).map(l =>
