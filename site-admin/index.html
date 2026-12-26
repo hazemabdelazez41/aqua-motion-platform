@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="sapphire">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AQUA MOTION | نظام إدارة الأكاديمية ومساحات الفريق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/aqua-theme.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="aqua-backdrop" aria-hidden="true">
+    <div class="aqua-orb o1"></div>
+    <div class="aqua-orb o2"></div>
+  </div>
+
+  <header class="aqua-header">
+    <div class="brand" id="adminBrand">
+      <div class="brand-mark" id="brandLogo"></div>
+      <div class="brand-text"><span>AQUA MOTION</span><small>MANAGEMENT &amp; WORKSPACES</small></div>
+    </div>
+    <div class="row">
+      <a id="publicSiteLink" href="http://localhost:4100" class="btn ghost sm" target="_blank" rel="noopener">الموقع العام ↗</a>
+      <span id="userChip" class="pill-badge hidden"><span class="pill-dot"></span><span id="userChipName"></span></span>
+      <button id="logoutBtn" class="btn outline sm hidden">تسجيل خروج</button>
+    </div>
+  </header>
+
+  <!-- Login Screen -->
+  <section id="loginView" class="container">
+    <div class="glass-card login-card">
+      <div style="text-align:center;margin-bottom:22px">
+        <span class="pill-badge" style="margin-bottom:12px"><span class="pill-dot"></span> الموقع الثاني — بوابة الإدارة والفريق</span>
+        <h1 style="margin:0 0 6px;font-size:26px">مساحتك في <span class="text-grad">Aqua Motion</span></h1>
+        <p class="muted small" style="margin:0">كل فرد في الفريق يرى لوحة مخصصة لصلاحياته ودرجة الأزرق الخاصة به</p>
+      </div>
+      <form id="loginForm">
+        <div style="margin-bottom:12px">
+          <label for="loginUser">اسم المستخدم أو الإيميل</label>
+          <input id="loginUser" name="username" placeholder="owner / admin / coach / sara / accountant" required>
+        </div>
+        <div style="margin-bottom:16px">
+          <label for="loginPass">كلمة المرور</label>
+          <input id="loginPass" name="password" type="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn lg" style="width:100%">دخول إلى لوحة العمل</button>
+        <div id="loginAlert" class="alert-box"></div>
+      </form>
+      <div class="demo-section">
+        <div class="small muted" style="text-align:center;margin-bottom:10px">تجربة فورية حسب الشخص (كلمة السر: <code>aqua1234</code>)</div>
+        <div class="demo-grid">
+          <button type="button" class="btn outline sm" data-demo="owner">👑 المدير العام</button>
+          <button type="button" class="btn outline sm" data-demo="admin">🗂 الإداري</button>
+          <button type="button" class="btn outline sm" data-demo="coach">🏅 ك. محمد صلاح</button>
+          <button type="button" class="btn outline sm" data-demo="sara">🌊 ك. سارة محمود</button>
+          <button type="button" class="btn outline sm" data-demo="accountant">💰 المحاسب</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace Layout -->
+  <div id="appView" class="admin-layout hidden">
+    <aside class="glass-card sidebar">
+      <div class="sidebar-profile">
+        <div class="sp-avatar" id="spAvatar">م</div>
+        <div style="min-width:0">
+          <div id="spName" style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+          <div id="spRole" class="muted" style="font-size:11.5px"></div>
+        </div>
+      </div>
+      <nav id="sideNav" class="side-nav"></nav>
+      <div class="sidebar-theme">
+        <div class="muted" style="font-size:11.5px;margin-bottom:7px">درجة الأزرق الخاصة بك</div>
+        <div class="theme-swatches" id="adminThemeSwatches"></div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <section class="glass-card workspace-hero">
+        <div>
+          <span class="tag" id="heroRoleTag" style="margin-bottom:6px"></span>
+          <h1 id="pageTitle" style="margin:0;font-size:25px">لوحة التحكم</h1>
+          <p id="heroGreeting" class="muted small" style="margin:4px 0 0"></p>
+        </div>
+        <div id="heroMeta" class="row"></div>
+      </section>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <!-- Shared Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card">
+      <div class="row between" style="margin-bottom:14px">
+        <h3 id="modalTitle" style="margin:0;font-size:18px"></h3>
+        <button type="button" id="modalClose" class="btn ghost sm">✕</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:18px">
+        <button type="button" id="modalCancel" class="btn outline sm">إلغاء</button>
+        <button type="button" id="modalSave" class="btn sm">حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/cloud-adapter.js"></script>
+  <script src="../shared/api-client.js"></script>
+  <script src="../shared/graphics.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
