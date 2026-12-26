@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="sapphire">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aqua Motion Swim Academy | اختر البوابة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./shared/aqua-theme.css">
+  <style>
+    .hub { max-width: 960px; margin: 9vh auto; padding: 0 20px; text-align: center; }
+    .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 34px; text-align: right; }
+    .hub-card { padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; }
+    .hub-card h2 { margin: 12px 0 8px; font-size: 22px; }
+    .hub-card p { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 720px) { .hub-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="aqua-backdrop" aria-hidden="true">
+    <div class="aqua-orb o1"></div>
+    <div class="aqua-orb o2"></div>
+    <div class="aqua-orb o3"></div>
+  </div>
+  <main class="hub">
+    <div style="display:flex;justify-content:center;margin-bottom:14px">
+      <div class="brand-mark" style="width:62px;height:62px;border-radius:20px" id="hubLogo"></div>
+    </div>
+    <span class="pill-badge"><span class="pill-dot"></span> متاح 24 ساعة أونلاين</span>
+    <h1 style="font-size:38px;margin:14px 0 10px">منصة <span class="text-grad">Aqua Motion</span></h1>
+    <p class="muted" style="max-width:560px;margin:0 auto">اختر الموقع المطلوب: بوابة الجمهور والسباحين أو نظام إدارة الأكاديمية ومساحات الفريق المخصصة.</p>
+
+    <div class="hub-grid">
+      <a class="glass-card interactive hub-card" href="./site-public/">
+        <div>
+          <span class="tag ok">الموقع الأول</span>
+          <h2>الموقع العام وبوابة السباح</h2>
+          <p>استعراض الباقات والفروع والمواعيد، إرسال طلب اشتراك، ودخول كل سباح لمساحته الشخصية وتقييمات مدربه.</p>
+        </div>
+        <span class="btn">فتح الموقع الأول ←</span>
+      </a>
+
+      <a class="glass-card interactive hub-card" href="./site-admin/">
+        <div>
+          <span class="tag">الموقع الثاني</span>
+          <h2>نظام الإدارة ومساحات الفريق</h2>
+          <p>تسجيل دخول باليوزر والباسورد للمدير العام، الإداري، المدربين، والمحاسب — لكل شخص لوحة مخصصة وصلاحيات مستقلة.</p>
+        </div>
+        <span class="btn outline">فتح نظام الإدارة ←</span>
+      </a>
+    </div>
+  </main>
+  <script src="./shared/graphics.js"></script>
+  <script>document.getElementById('hubLogo').innerHTML = AquaGraphics.logoMark(36);</script>
+</body>
+</html>
