@@ -34,6 +34,20 @@ node server/server.js
 - **الإداري (Admin):** إنشاء وتعديل حسابات **المدربين** و**السباحين**.
 - **المدرب (Coach):** إنشاء وتعديل **السباحين** التابعين له وحسابات بوابتهم فقط، وتسجيل الحضور والتقييمات.
 
+## ربط قاعدة بيانات Supabase السحابية (لتسجيل الدخول المشترك على كل الأجهزة وGitHub Pages)
+
+بدون هذا الإعداد، يعمل الموقع محليًا على **SQLite**، بينما يعمل على GitHub Pages بتخزين المتصفح المؤقت فقط. لتفعيل قاعدة بيانات **PostgreSQL** حقيقية ومشتركة بين كل الأجهزة:
+
+1. أنشئ مشروعًا مجانيًا على [Supabase](https://supabase.com).
+2. افتح **SQL Editor** ← **New query**، والصق محتوى الملف [`supabase/schema.sql`](supabase/schema.sql) ثم اضغط **Run**.
+3. من **Project Settings** ← **API** انسخ:
+   - **Project URL**
+   - **anon public key** (آمن للاستخدام في المتصفح لأن جميع الجداول محمية بـ RLS ولا يوجد أي وصول مباشر لها — كل العمليات تمر عبر الدالة `public.aqua_rpc()` مع تشفير كلمات المرور بـ `bcrypt` وجلسات محفوظة على الخادم).
+4. الصق القيمتين في [`shared/supabase-config.js`](shared/supabase-config.js) ثم ارفع التحديث إلى GitHub.
+5. افتح نظام الإدارة (`site-admin/`) لإنشاء حساب المدير العام (**Owner**) لأول مرة — وستتشارك جميع الأجهزة والسباحين والمدربين نفس قاعدة البيانات فورًا.
+
+> **ملاحظة:** إذا أردت إبقاء التشغيل المحلي على SQLite منفصلاً عن Supabase، غيّر `USE_LOCAL_SQLITE_ON_LOCALHOST` إلى `true` داخل `shared/supabase-config.js`.
+
 ## روابط GitHub Pages
 
 - بوابة السباح: https://hazemabdelazez41.github.io/aqua-motion-platform/site-public/portal.html

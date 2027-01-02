@@ -125,10 +125,18 @@
       document.getElementById('statSwimmers').textContent = Number(data.stats.swimmers || 0).toLocaleString('en-US');
       document.getElementById('statBranches').textContent = Number(data.stats.branches || 0).toLocaleString('en-US');
       document.getElementById('statSessions').textContent = Number(data.stats.sessions_logged || 0).toLocaleString('en-US');
-      if (api.isCloudMode) {
-        const stEl = document.getElementById('dbStatus');
-        stEl.className = 'tag';
-        stEl.textContent = 'متاح 24/7 (تخزين المتصفح)';
+      const stEl = document.getElementById('dbStatus');
+      if (stEl) {
+        if (api.mode === 'supabase') {
+          stEl.className = 'tag ok';
+          stEl.textContent = 'متصل بقاعدة بيانات Supabase السحابية';
+        } else if (api.mode === 'browser') {
+          stEl.className = 'tag warn';
+          stEl.textContent = 'وضع المتصفح المؤقت (اربط Supabase للمزامنة)';
+        } else {
+          stEl.className = 'tag ok';
+          stEl.textContent = 'متصل بقاعدة البيانات';
+        }
       }
 
       renderPackages();

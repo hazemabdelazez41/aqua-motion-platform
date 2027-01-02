@@ -68,16 +68,36 @@
     return h === 'localhost' || h === '127.0.0.1';
   }
 
+  function getBackendMode() {
+    if (window.AQUA_API_URL) return 'custom';
+    const cfg = window.AQUA_CLOUD_CONFIG || {};
+    const preferLocalSqlite = Boolean(cfg.USE_LOCAL_SQLITE_ON_LOCALHOST && isLocalHost());
+    const hasSupabase = Boolean(
+      !preferLocalSqlite &&
+      window.AquaSupabaseAdapter &&
+      typeof window.AquaSupabaseAdapter.isConfigured === 'function' &&
+      window.AquaSupabaseAdapter.isConfigured()
+    );
+    if (hasSupabase) return 'supabase';
+    if (isLocalHost()) return 'sqlite';
+    return 'browser';
+  }
+
   function createApiClient(tokenKey) {
     const getToken = () => localStorage.getItem(tokenKey) || '';
     const setToken = t => t ? localStorage.setItem(tokenKey, t) : localStorage.removeItem(tokenKey);
+    const mode = getBackendMode();
 
     async function request(path, options = {}) {
       const method = options.method || 'GET';
       const token = getToken();
 
-      // Use persistent cloud adapter automatically when hosted on GitHub Pages (no laptop server)
-      if (!isLocalHost() && !window.AQUA_API_URL && window.AquaCloudAdapter) {
+      if (mode === 'supabase') {
+        return window.AquaSupabaseAdapter.request(path, method, options.body || {}, token);
+      }
+
+      // Fallback browser adapter when hosted on GitHub Pages before Supabase is configured
+      if (mode === 'browser' && window.AquaCloudAdapter) {
         return window.AquaCloudAdapter.request(path, method, options.body || {}, token);
       }
 
@@ -100,7 +120,9 @@
 
     return {
       baseUrl: defaultApiBase,
-      isCloudMode: !isLocalHost() && !window.AQUA_API_URL,
+      mode,
+      isSupabaseMode: mode === 'supabase',
+      isCloudMode: mode === 'browser',
       getToken,
       setToken,
       get: path => request(path, { method: 'GET' }),

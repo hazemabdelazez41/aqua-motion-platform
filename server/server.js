@@ -373,6 +373,7 @@ async function handleApi(req, res, urlObj) {
     }
     const token = crypto.randomBytes(32).toString('hex');
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+    db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(new Date().toISOString());
     db.prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)').run(token, userRow.id, expiresAt);
     const user = sanitizeUser(userRow);
     logActivity(user.full_name, user.role, `تسجيل دخول (${user.username})`);
@@ -414,6 +415,7 @@ async function handleApi(req, res, urlObj) {
     const row = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(auth.user.id);
     if (!verifyPassword(current, row.password_hash)) return sendJson(res, 400, { error: 'كلمة المرور الحالية غير صحيحة' });
     db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(nextPass), auth.user.id);
+    db.prepare('DELETE FROM sessions WHERE user_id = ? AND token <> ?').run(auth.user.id, auth.token);
     logActivity(auth.user.full_name, auth.user.role, 'تغيير كلمة المرور الخاصة');
     return sendJson(res, 200, { ok: true });
   }
@@ -777,6 +779,9 @@ async function handleApi(req, res, urlObj) {
       nextPass,
       id
     );
+    if (nextPass !== c.password_hash || (body.active !== undefined && auth.user.role === 'owner' && !body.active)) {
+      db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
+    }
     logActivity(auth.user.full_name, auth.user.role, `تحديث بيانات وساعات ${body.full_name || c.full_name}`);
     return sendJson(res, 200, { ok: true });
   }
@@ -1130,6 +1135,9 @@ async function handleApi(req, res, urlObj) {
       b.hourly_rate !== undefined ? Math.max(0, Number(b.hourly_rate)) : u.hourly_rate,
       b.active !== undefined ? (b.active ? 1 : 0) : u.active, id
     );
+    if (nextPass !== u.password_hash || (b.active !== undefined && !b.active)) {
+      db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
+    }
     logActivity(auth.user.full_name, auth.user.role, `تعديل حساب ${b.full_name || u.full_name}`);
     return sendJson(res, 200, { ok: true });
   }

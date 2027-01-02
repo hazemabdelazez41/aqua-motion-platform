@@ -25,6 +25,23 @@
   document.getElementById('publicSiteLink').href = isLocal
     ? `${location.protocol}//${location.hostname}:4100`
     : '../site-public/';
+  const adminDbBadge = document.getElementById('adminDbBadge');
+  if (adminDbBadge) {
+    adminDbBadge.classList.remove('hidden');
+    if (api.mode === 'supabase') {
+      adminDbBadge.className = 'tag ok';
+      adminDbBadge.textContent = 'Supabase DB';
+    } else if (api.mode === 'sqlite') {
+      adminDbBadge.className = 'tag ok';
+      adminDbBadge.textContent = 'SQLite DB';
+    } else if (api.mode === 'custom') {
+      adminDbBadge.className = 'tag ok';
+      adminDbBadge.textContent = 'API DB';
+    } else {
+      adminDbBadge.className = 'tag warn';
+      adminDbBadge.textContent = 'تخزين المتصفح المؤقت';
+    }
+  }
 
   const setupView = document.getElementById('setupView');
   const loginView = document.getElementById('loginView');
