@@ -130,6 +130,11 @@
       err.status = 500;
       throw err;
     }
+    if (/^sb_secret_/i.test(cfg.key)) {
+      const err = new Error('لا تستخدم Secret Key في المتصفح — استخدم Publishable Key أو Anon Key فقط');
+      err.status = 400;
+      throw err;
+    }
 
     const mapped = resolveAction(fullPath, method, body);
     if (!mapped) {
@@ -138,13 +143,18 @@
       throw err;
     }
 
+    const headers = {
+      'Content-Type': 'application/json',
+      apikey: cfg.key
+    };
+    // New Supabase publishable keys (sb_publishable_*) are NOT JWTs and go only on `apikey`.
+    if (!/^sb_publishable_/i.test(cfg.key)) {
+      headers.Authorization = `Bearer ${cfg.key}`;
+    }
+
     const res = await fetch(`${cfg.url}/rest/v1/rpc/aqua_rpc`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: cfg.key,
-        Authorization: `Bearer ${cfg.key}`
-      },
+      headers,
       body: JSON.stringify({
         p_action: mapped.action,
         p_payload: mapped.payload,
