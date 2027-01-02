@@ -1736,3 +1736,5 @@ begin
     perform public._aqua_log('النظام', 'system', 'تم تجهيز قاعدة البيانات السحابية الرسمية — بانتظار إعداد حساب المدير العام (Owner)');
   end if;
 end $$;
+
+notify pgrst, 'reload schema';

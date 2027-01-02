@@ -62,6 +62,11 @@
     appView.classList.add('hidden');
     logoutBtn.classList.add('hidden');
     userChip.classList.add('hidden');
+    const loginAlert = document.getElementById('loginAlert');
+    if (loginAlert) {
+      loginAlert.className = 'alert-box';
+      loginAlert.textContent = '';
+    }
     try {
       const st = await api.get('/api/auth/setup-status');
       if (st.needs_setup) {
@@ -69,7 +74,14 @@
         loginView.classList.add('hidden');
         return;
       }
-    } catch {}
+    } catch (err) {
+      if (api.mode === 'supabase' && loginAlert) {
+        loginAlert.className = 'alert-box err';
+        loginAlert.textContent = String(err.message || '').includes('aqua_rpc')
+          ? 'تم الربط بمشروع Supabase بنجاح — متبقي فقط تشغيل ملف supabase/schema.sql داخل SQL Editor.'
+          : (err.message || 'تعذر الاتصال بقاعدة بيانات Supabase');
+      }
+    }
     setupView.classList.add('hidden');
     loginView.classList.remove('hidden');
   }
